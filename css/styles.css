@@ -1966,7 +1966,7 @@ input[type="range"] {
 
 .ruah-ad__track {
   display: flex;
-  /* 2 slides por carrossel (RUAH DESK 360 + Doctor Flow 360 — o slide do
+  /* 2 slides por carrossel (RUAH DESK 360 + MarcasBR 360 — o slide do
      PrecificaPRO Pro saiu) — track em 200%, cada slide ocupa metade dele. */
   width: 200%;
   height: 100%;
@@ -2067,7 +2067,7 @@ input[type="range"] {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 7px 100%, 0 calc(100% - 7px));
 }
 
-/* ── Slide 2 · Doctor Flow 360 — recuo assimétrico, textura diagonal sutil ── */
+/* ── Slide 2 · MarcasBR 360 — recuo assimétrico, textura diagonal sutil ── */
 .ruah-ad__slide--doctor { position: relative; }
 .ruah-ad__slide--doctor::before {
   content: "";
