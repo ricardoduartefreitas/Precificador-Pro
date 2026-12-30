@@ -4,260 +4,302 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PrecificaPRO — arraste o preço e veja onde o seu lucro acaba</title>
-<meta name="description" content="Mova o preço na tela e veja em que ponto o lucro acaba. O PrecificaPRO calcula comissão, taxa fixa, frete, embalagem e campanha das 5 plataformas.">
+<meta name="description" content="Mova o preço na tela e veja em que ponto o lucro acaba. O PrecificaPRO calcula comissão, taxa fixa, frete, embalagem, campanha e imposto das 5 plataformas.">
 <link rel="canonical" href="https://precificapro.ruahtecnologia.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://precificapro.ruahtecnologia.com.br/">
 <meta property="og:title" content="PrecificaPRO — arraste o preço e veja onde o seu lucro acaba">
-<meta property="og:description" content="Mova o preço na tela e veja em que ponto o lucro acaba. O PrecificaPRO calcula comissão, taxa fixa, frete, embalagem e campanha das 5 plataformas.">
+<meta property="og:description" content="Mova o preço na tela e veja em que ponto o lucro acaba. O PrecificaPRO calcula comissão, taxa fixa, frete, embalagem, campanha e imposto das 5 plataformas.">
 <meta property="og:image" content="https://precificapro.ruahtecnologia.com.br/assets/landing-hero2.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fontes/fonts.css">
 <style>
-:root{
-  --bg:#F7F5F2; --surface:#fff; --panel:#F1EEE9; --ink:#12100E; --body:#3B3733; --muted:#6E6862;
-  --line:rgba(18,16,14,.13); --accent:#EE4D2D; --accent-ink:#2B0B03;
-  --neg:#C0281B; --ok:#0F6B3C; --r:14px; --pill:999px;
-  --fd:'Archivo',system-ui,sans-serif; --fm:'IBM Plex Mono',ui-monospace,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--fd);background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-header{border-bottom:1px solid var(--line);background:rgba(247,245,242,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:9}
-header .wrap{display:flex;align-items:center;gap:24px;height:68px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;letter-spacing:-.03em;text-decoration:none}
-.brand i{width:24px;height:24px;border-radius:7px;background:var(--accent);display:block}
-nav{display:flex;gap:20px;font-size:14px;color:var(--body)}
-nav a{text-decoration:none}
-.hl{margin-left:auto;display:flex;gap:9px}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;
-  font-size:15.5px;border-radius:var(--pill);padding:13px 22px;text-decoration:none;border:1px solid transparent;
-  cursor:pointer;transition:transform .15s ease}
-.btn:hover{transform:scale(1.03)}
-.btn-p{background:var(--accent);color:var(--accent-ink)}
-.btn-g{border-color:var(--line);color:var(--ink)}
-.btn-sm{padding:9px 15px;font-size:14px}
-
-/* ---------- palco ---------- */
-.palco{padding:44px 0 20px}
-.palco h1{font-weight:900;font-size:clamp(30px,4.2vw,52px);line-height:.99;letter-spacing:-.035em;max-width:24ch}
-.palco h1 span{color:var(--accent)}
-.palco .sub{color:var(--body);font-size:16.5px;margin-top:16px;max-width:56ch}
-.veredito{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:22px}
-.veredito .n{font-family:var(--fm);font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1}
-.veredito .t{font-size:15px;color:var(--body);max-width:34ch}
-.veredito.neg .n{color:var(--neg)} .veredito.ok .n{color:var(--ok)}
-
-.mesa{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:30px;align-items:start}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.painel h3{font-size:14px;font-weight:800;letter-spacing:.01em;display:flex;justify-content:space-between;align-items:baseline}
-.painel h3 span{font-family:var(--fm);font-size:11.5px;color:var(--muted);font-weight:500}
-svg{display:block;width:100%;height:auto;touch-action:none}
-.eixo{font-family:var(--fm);font-size:12.5px;fill:#4A453F}
-.rot{font-family:var(--fd);font-size:12px;font-weight:700;fill:var(--ink)}
-.rot.neg{fill:var(--neg)}
-#handle{animation:pulsa 2.2s ease-in-out infinite;cursor:grab}
-#handle:active{cursor:grabbing}
-@keyframes pulsa{0%,100%{r:11}50%{r:13.5}}
-@media (prefers-reduced-motion: reduce){#handle{animation:none}}
-.dica{font-family:var(--fd);font-size:12px;font-weight:700;fill:#C0281B}
-.slider{margin-top:16px}
-.slider input[type=range]{width:100%;accent-color:var(--accent);height:26px}
-.slider .esc{display:flex;justify-content:space-between;font-family:var(--fm);font-size:11.5px;color:var(--muted);margin-top:-4px}
-.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.campo{display:flex;flex-direction:column;gap:5px}
-.campo label{font-size:12px;color:var(--muted);font-weight:600}
-.campo input{font-family:var(--fm);font-size:14.5px;padding:10px 11px;border:1px solid var(--line);
-  border-radius:10px;background:#fff;width:100%}
-.campo input:focus{outline:2px solid var(--accent);border-color:transparent}
-.aviso{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
-.mais{margin-top:14px;width:100%}
-
-/* ---------- plataformas ---------- */
-.faixa{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.faixa h3{font-size:15px;font-weight:800;margin-bottom:4px}
-.faixa p{font-size:13.5px;color:var(--muted);margin-bottom:16px}
-.barras{display:flex;flex-direction:column;gap:11px}
-.barra{display:grid;grid-template-columns:190px 1fr 110px;gap:14px;align-items:center;font-size:14px}
-.barra .nome{font-weight:600}
-.barra .trilho{height:16px;background:var(--panel);border-radius:var(--pill);overflow:hidden;position:relative}
-.barra .trilho i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:var(--pill);transition:width .18s ease}
-.barra .trilho i.neg{background:var(--neg)}
-.barra .val{font-family:var(--fm);font-weight:600;text-align:right}
-.barra .val.neg{color:var(--neg)} .barra .val.ok{color:var(--ok)}
-
-/* ---------- seções ---------- */
-section{padding:54px 0}
-.shead h2{font-size:clamp(24px,3.2vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.04;max-width:28ch}
-.shead p{color:var(--body);margin-top:12px;font-size:16.5px;max-width:62ch}
-details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px 18px;margin-top:10px}
-summary{font-weight:700;font-size:16px;cursor:pointer}
-details p{color:var(--body);font-size:15px;margin-top:9px}
-.fecho{background:var(--ink);border-radius:18px;padding:38px;display:flex;justify-content:space-between;
-  align-items:center;gap:28px;flex-wrap:wrap}
-.fecho h2{color:#fff;font-size:clamp(22px,2.8vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.05;max-width:26ch}
-.fecho p{color:#C9C3BC;margin-top:10px;font-size:15.5px}
-footer{background:#0E0C0A;color:#B8B2AB;font-size:13px;padding:38px 0 26px;margin-top:54px}
-.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:32px}
-footer b{color:#fff;display:block;margin-bottom:10px;font-size:13.5px}
-footer a{color:#B8B2AB;text-decoration:none;display:block;margin-bottom:7px}
-footer a:hover{color:#fff}
-.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:18px;display:flex;
-  justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:#8E8880}
-@media (max-width:920px){
-  nav{display:none}
-  .mesa{grid-template-columns:1fr}
-  .barra{grid-template-columns:1fr 84px;gap:10px}
-  .barra .trilho{display:none}
-  .fcols{grid-template-columns:1fr 1fr}
-  .fecho{padding:26px}
-}
-@media (max-width:560px){.fcols{grid-template-columns:1fr}.campos{grid-template-columns:1fr 1fr}}
-
-/* ---------- aviso de cookies ---------- */
-.cookie-banner{position:fixed;left:0;right:0;bottom:-220px;background:var(--surface);border-top:1px solid var(--line);
-  box-shadow:0 -8px 24px rgba(18,16,14,.14);z-index:99;transition:bottom .25s ease;padding:16px 0}
+:root{--ink:#0B0E14;--bg:#F5F4F0;--laranja:#FF5A00;--laranja-txt:#F54E00;--neg:#B8322B;--ok:#1E7145;--mut:#5C5850;--mut2:#4F4B44;--linha:#D0CDC4;--fd:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--fd);color:var(--ink);background:var(--bg);font-size:18px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}a:hover{color:#B8322B}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
+h1,h2,p,ol{margin:0}
+h1,h2{font-weight:800;text-wrap:balance}
+.faixa-topo{background:var(--ink);color:#C3C7D2;font-size:14px;padding:10px 5.555%;display:flex;justify-content:space-between;gap:20px}
+.faixa-topo a{color:#fff;text-decoration:none}
+.faixa-topo a.ruah{color:#E0AE2A;font-weight:700;text-underline-offset:3px;text-decoration:underline}
+.cab{position:relative;z-index:5}
+header{background:var(--bg);border-bottom:1px solid #D9D6CE;padding:20px 5.555%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:25px;line-height:1;letter-spacing:-.02em}
+.simb{width:30px;height:30px;border-radius:8px;background:var(--laranja);flex:none}
+header nav{display:flex;gap:30px;font-size:16px;font-weight:500}
+header nav a{text-decoration:none;padding:10px 0}
+.acoes{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}
+.b-escuro{color:var(--ink);text-decoration:none;padding:10px 18px;border:2px solid var(--ink);border-radius:10px;white-space:nowrap}
+.b-claro{background:var(--laranja);color:var(--ink);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;white-space:nowrap}
+.b-escuro:hover{background:#2A2E3D;color:#fff}.b-claro:hover{background:#FF7A2E;color:var(--ink)}
+.hamb{display:none;width:48px;height:48px;margin-right:-10px;padding:0;border:0;background:transparent;cursor:pointer;align-items:center;justify-content:center}
+.menu-m{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);color:#fff;padding:14px 5.555% 32px;flex-direction:column}
+.menu-m nav{display:flex;flex-direction:column;font-size:22px;font-weight:700;line-height:1.3}
+.menu-m nav a{color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid #333847}
+.menu-m .bts{display:flex;flex-direction:column;gap:12px;padding-top:28px;font-size:18px;font-weight:700;text-align:center}
+.menu-m .bts a{text-decoration:none;border-radius:10px}
+.menu-m .bts .b-claro{padding:16px 26px}
+.menu-m .bts .b-fala{color:#fff;padding:14px 26px;border:2px solid #C3C7D2}
+.menu-m .bts .b-fala:hover{background:#2A2E3D;color:#fff}
+/* calculadora */
+.intro{padding:clamp(30px,3vw,44px) 5.555% 36px;display:flex;flex-direction:column;gap:22px}
+.intro h1{font-size:clamp(31px,4.3vw,72px);line-height:1.07;letter-spacing:-.02em}
+.intro h1 span{color:var(--laranja-txt)}
+.intro p{max-width:700px;font-size:clamp(18px,1.4vw,21px);line-height:1.5;font-weight:500}
+.palco{position:relative}
+.leitura{position:absolute;z-index:2;top:0;left:0;padding:0 5.555%;pointer-events:none;display:flex;flex-direction:column;gap:8px}
+.leitura .tit{font-size:16px;line-height:1.4}
+.leitura .big{font-weight:700;font-size:clamp(54px,6.6vw,104px);line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.leitura .fr{max-width:250px;font-size:17px;line-height:1.4}
+.grafico{position:relative;height:530px;background:var(--laranja);cursor:ew-resize;touch-action:pan-y;user-select:none}
+.grafico .topo{position:absolute;top:-2px;left:0;right:0;height:322px;background:var(--bg)}
+.grafico svg.ln{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.grafico .t{position:absolute;font-size:15px;line-height:20px;white-space:nowrap}
+.pv-pt{position:absolute;top:320px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.pv-rot{position:absolute;top:332px;font-size:16px;line-height:22px;white-space:nowrap;pointer-events:none;padding-left:14px}
+.alca{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--laranja);border:5px solid #fff;box-shadow:0 0 0 2px var(--ink);display:flex;align-items:center;justify-content:center}
+.dica{position:absolute;padding-left:10px;font-size:16px;line-height:22px;font-weight:700;white-space:nowrap;pointer-events:none}
+.base{position:relative;margin-top:-1px;background:var(--laranja);padding-bottom:clamp(56px,6vw,88px)}
+.regua-box{position:relative;height:78px}
+.regua{-webkit-appearance:none;appearance:none;background:transparent;height:44px;margin:0;cursor:pointer;position:absolute;top:0;left:calc(5.555% - 14px);width:calc(88.89% + 28px)}
+.regua::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--ink)}
+.regua::-moz-range-track{height:4px;border-radius:2px;background:var(--ink)}
+.regua::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-sizing:border-box}
+.regua::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-sizing:border-box}
+.regua-box .e{position:absolute;top:46px;font-size:15px}
+.regua-box .pr{position:absolute;top:46px;transform:translateX(-50%);font-size:15px;font-weight:700;white-space:nowrap}
+.conta-w{padding:28px 5.555% 0}
+.conta{background:#fff;border-radius:18px;padding:clamp(20px,2.6vw,38px);display:flex;flex-direction:column;gap:26px}
+.conta .cab2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.conta h2{font-size:26px;line-height:1.2;font-weight:700}
+.conta .cab2 span{color:var(--mut);font-size:16px}
+.campos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 14px;align-items:end}
+.campos label{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.3;color:var(--mut)}
+.campos input{width:100%;height:56px;padding:0 14px;border:1px solid #8A857B;border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.conta .rod{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding-top:6px}
+.conta .rod p{flex:1 1 300px;max-width:600px;font-size:16px;color:var(--mut)}
+.conta .rod a{background:var(--laranja);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.3;padding:18px 28px;border-radius:10px;text-align:center}
+.conta .rod a:hover{background:#FF7A2E;color:var(--ink)}
+/* seções */
+.sec{padding:clamp(72px,8vw,120px) 5.555%}
+.sec h2{font-size:clamp(29px,3.2vw,48px);line-height:1.1;font-weight:700}
+.cmp-h{display:flex;flex-wrap:wrap;gap:18px 64px;align-items:flex-end;justify-content:space-between;padding-bottom:clamp(32px,4vw,56px)}
+.cmp-h h2{flex:1 1 420px;max-width:760px}
+.cmp-h p{flex:1 1 300px;max-width:420px;color:var(--mut2)}
+.linha{display:grid;grid-template-columns:290px 1fr 190px;align-items:center;border-top:1px solid var(--linha)}
+.linha:last-child{border-bottom:1px solid var(--linha)}
+.linha-topo{border:0;font-size:15px;font-weight:500;color:var(--mut)}
+.linha .nm{font-weight:700;line-height:1.3;padding:14px 0}
+.linha .trilho{position:relative;height:104px}
+.linha .bar{position:absolute;top:22%;bottom:22%}
+.linha .zero{position:absolute;width:3px;margin-left:-1.5px;top:0;bottom:0;background:var(--ink)}
+.linha strong{font-size:32px;line-height:1.2;letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.linha-topo .rot{position:relative;height:34px}
+.linha-topo .rot span{position:absolute}
+#como{background:#fff}
+#como .duas{display:flex;flex-wrap:wrap;gap:28px 80px;padding-top:clamp(32px,4vw,56px)}
+#como .duas>p{flex:1 1 280px;color:var(--mut2)}
+#como .duas>div{flex:2.4 1 320px;display:flex;flex-direction:column}
+#como .q{font-size:clamp(23px,2.2vw,32px);line-height:1.25;font-weight:700}
+#como .q1{padding:0 0 26px}.q2{padding:26px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+#como .fim{padding-top:26px;color:var(--mut2)}
+#erros{background:var(--bg)}
+.comp{padding:clamp(36px,4vw,56px) 0;display:flex;flex-direction:column;gap:10px}
+.b-preco{height:56px;display:flex;align-items:center;padding:0 18px;background:var(--ink);color:#fff;font-weight:700;border-radius:8px}
+.b-custos{width:100%;height:56px;display:flex;gap:3px;border-radius:8px;overflow:hidden}
+.leg{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:10px;font-size:16px;color:var(--mut2)}
+.leg>strong{color:var(--ink)}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{width:14px;height:14px;border-radius:4px;flex:none}
+#erros ol{list-style:none;padding:0;border-bottom:1px solid var(--linha)}
+.erro{border-top:1px solid var(--linha);padding:22px 0;display:grid;grid-template-columns:110px 1fr 1.2fr;gap:4px 24px;align-items:center}
+.erro .num{font-weight:700;letter-spacing:-.03em;font-size:52px;line-height:1;color:var(--laranja-txt)}
+.erro strong{font-size:24px;line-height:1.3}
+.erro .exp{color:var(--mut2)}
+#duvidas{background:#fff}
+#duvidas .in{display:flex;flex-wrap:wrap;gap:32px 80px}
+#duvidas h2{flex:1 1 300px}
+#duvidas .lista{flex:1.7 1 320px;border-bottom:1px solid var(--linha)}
+details{border-top:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:20px;font-weight:700;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .15s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 44px 24px 0;color:var(--mut2)}
+details p a{font-weight:700;white-space:nowrap}
+.final{background:var(--laranja)}
+.final .in{display:flex;flex-wrap:wrap;gap:36px 64px;align-items:flex-end;justify-content:space-between}
+.final .tx{flex:1 1 320px;max-width:900px;display:flex;flex-direction:column;gap:20px}
+.final h2{font-weight:800;font-size:clamp(30px,3.9vw,62px);line-height:1.07}
+.final p{font-size:20px;font-weight:500;max-width:600px}
+.final .bts{display:flex;flex-direction:column;gap:12px;font-size:19px;font-weight:500;text-align:center}
+.final .bts a{text-decoration:none;border-radius:10px}
+.final .b-pret{background:var(--ink);color:#fff;padding:18px 32px}
+.final .b-pret:hover{background:#2A2E3D;color:#fff}
+.final .b-fala{color:var(--ink);padding:16px 30px;border:2px solid var(--ink)}
+.final .b-fala:hover{background:var(--ink);color:#fff}
+footer{background:var(--ink);color:#C3C7D2;padding:72px 5.555% 36px;font-size:16px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px 32px;padding-bottom:48px}
+footer .m{display:flex;flex-direction:column;gap:20px}
+footer .m .nome{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:20px;line-height:1}
+footer .m span.d{max-width:270px}
+footer .m a{color:#E0AE2A}
+footer .c{display:flex;flex-direction:column}
+footer .c strong{color:#fff;padding-bottom:8px}
+footer .c a,footer .c button{color:#C3C7D2;text-decoration:none;padding:8px 0}
+footer .c a:hover,footer .c button:hover{color:#fff}
+footer .c button{align-self:flex-start;background:transparent;border:0;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+footer .leg2{border-top:1px solid #333847;padding-top:24px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#A3A8B6}
+footer .leg2 span+span{max-width:980px}
+/* cookies */
+.cookie-banner{position:fixed;left:0;right:0;bottom:-420px;z-index:99;transition:bottom .25s ease;padding:16px}
 .cookie-banner.mostrar{bottom:0}
-.cookie-banner__inner{max-width:1140px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:18px;
-  flex-wrap:wrap;justify-content:space-between}
-.cookie-banner__inner p{font-size:13.5px;color:var(--body);max-width:62ch;margin:0}
-.cookie-banner__acoes{display:flex;gap:10px;flex-shrink:0}
-@media (max-width:560px){.cookie-banner__inner{flex-direction:column;align-items:stretch}.cookie-banner__acoes{justify-content:flex-end}}
+.cookie-banner__inner{max-width:720px;margin:0 auto;background:#fff;color:var(--ink);border:1px solid #D9D6CE;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:20px;box-shadow:0 8px 28px rgba(11,14,20,.2)}
+.cookie-banner__inner p{font-size:16px;line-height:1.5}
+.cookie-banner__acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cookie-banner__acoes button{height:50px;border-radius:10px;font-family:inherit;font-size:17px;font-weight:500;cursor:pointer;color:var(--ink)}
+#cookie-recusar{border:2px solid var(--ink);background:#fff}
+#cookie-aceitar{border:2px solid var(--laranja);background:var(--laranja)}
+.sr{position:absolute;left:-9999px}
+@media (max-width:1200px){.campos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1040px){.so-largo{display:none!important}.so-celular{display:flex!important}.menu-m.on{display:flex!important}}
+@media (max-width:860px){.leitura{position:relative;margin-bottom:-116px}.linha{grid-template-columns:1fr auto;row-gap:0}.linha .trilho{grid-column:1/-1;grid-row:2;height:58px}.linha-topo{display:none}.campos{grid-template-columns:repeat(2,minmax(0,1fr))}.erro{grid-template-columns:58px 1fr}.erro .num{grid-row:1/3;align-self:start}.erro .exp{grid-column:2}.marca{font-size:20px;gap:10px}.linha strong{font-size:27px}.faixa-topo{font-size:13px}}
 </style>
 </head>
 <body>
+<div class="faixa-topo"><span>Um produto da <a class="ruah" href="https://ruahtecnologia.com.br">Ruah Tecnologia</a></span><a class="so-largo" href="https://wa.me/5562981366800">WhatsApp (62) 98136-6800</a></div>
 
-<header><div class="wrap">
-  <a class="brand" href="/"><i></i>PrecificaPRO</a>
-  <nav><a href="#como">Como funciona</a><a href="#erros">Os 5 erros</a><a href="#duvidas">Dúvidas</a></nav>
-  <div class="hl"><a class="btn btn-g btn-sm" href="app.html">Entrar</a>
-  <a class="btn btn-p btn-sm" href="app.html#/criar">Criar conta grátis</a></div>
-</div></header>
-
-<main>
-<div class="palco wrap">
-  <h1>Todo preço tem um ponto em que <span>o seu lucro acaba.</span> Arraste e veja o seu.</h1>
-  <p class="sub">Mexa no preço abaixo. A linha é o seu lucro real, já com comissão, taxa fixa, frete,
-  embalagem e campanha descontados. Onde ela cruza o zero, você começa a pagar para vender.</p>
-
-  <div class="veredito neg" id="veredito">
-    <span class="n" id="v-num">− R$ 13,30</span>
-    <span class="t" id="v-txt">por venda, no preço de <b>R$ 120,00</b>. Seu lucro acaba em <b>R$ 135,93</b>.</span>
-  </div>
-
-  <div class="mesa">
-    <div class="painel">
-      <h3>Lucro por venda conforme o preço <span id="platsel">Shopee · CNPJ · 14% + R$ 20</span></h3>
-      <svg id="grafico" viewBox="0 0 620 320" role="img" aria-label="Gráfico do lucro por venda conforme o preço"></svg>
-      <div class="slider">
-        <input id="preco" type="range" min="60" max="260" step="1" value="120" aria-label="Preço de venda">
-        <div class="esc"><span>R$ 60</span><span>R$ 260</span></div>
-      </div>
-    </div>
-
-    <div class="painel">
-      <h3>Sua conta <span>edite e o gráfico segue</span></h3>
-      <div class="campos" style="margin-top:14px">
-        <div class="campo"><label>Custo do produto (R$)</label><input id="custo" type="number" value="85" step=".01"></div>
-        <div class="campo"><label>Comissão (%)</label><input id="com" type="number" value="14" step=".1"></div>
-        <div class="campo"><label>Taxa fixa por item (R$)</label><input id="fixa" type="number" value="20" step=".01"></div>
-        <div class="campo"><label>Embalagem + frete (R$)</label><input id="emb" type="number" value="8.5" step=".01"></div>
-        <div class="campo"><label>Campanha (%)</label><input id="camp" type="number" value="2.5" step=".1"></div>
-        <div class="campo"><label>Preço de venda (R$)</label><input id="precoNum" type="number" value="120" step="1"></div>
-      </div>
-      <p class="aviso">As taxas mudam por faixa de preço e por perfil de vendedor. Na conta criada o
-      PrecificaPRO identifica a faixa sozinho e guarda o histórico de cada produto.</p>
-      <a class="btn btn-p mais" href="app.html#/criar">Salvar esta conta e comparar as 5 plataformas</a>
-    </div>
-  </div>
-
-  <div class="faixa">
-    <h3>A mesma venda, três plataformas, três resultados.</h3>
-    <p>Preço de R$ <span id="p-atual">120</span> · o mesmo produto, a mesma embalagem, o mesmo frete.</p>
-    <div class="barras" id="barras"></div>
-  </div>
+<div class="cab"><header>
+  <a class="marca" href="/" aria-label="PrecificaPRO, página inicial"><span class="simb" aria-hidden="true"></span>PrecificaPRO</a>
+  <nav class="so-largo" aria-label="Principal"><a href="#como">Como funciona</a><a href="#erros">Os 5 erros</a><a href="#duvidas">Dúvidas</a><a href="app.html">Entrar</a></nav>
+  <div class="acoes so-largo"><a class="b-escuro" href="https://wa.me/5562981366800">Falar com a Ruah</a><a class="b-claro" href="app.html#/criar">Criar conta grátis</a></div>
+  <button class="hamb so-celular" id="hamb" type="button" aria-expanded="false" aria-label="Abrir menu"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0B0E14" stroke-width="2.6" stroke-linecap="round"><path id="hamb-i" d="M3 7H25M3 14H25M3 21H25"/></svg></button>
+</header>
+<div class="menu-m" id="menu-m"><nav aria-label="Menu"><a href="#como">Como funciona</a><a href="#erros">Os 5 erros</a><a href="#duvidas">Dúvidas</a><a href="app.html">Entrar</a></nav>
+  <div class="bts"><a class="b-claro" href="app.html#/criar">Criar conta grátis</a><a class="b-fala" href="https://wa.me/5562981366800">Falar com a Ruah</a></div></div>
 </div>
 
-<section id="como"><div class="wrap">
-  <div class="shead">
-    <h2>Você não precisa saber a fórmula. Precisa saber onde está o seu ponto de virada.</h2>
-    <p>O PrecificaPRO faz as duas perguntas que decidem a venda: qual é o preço mais baixo que ainda
-    dá lucro, e qual preço entrega a margem que você quer. O resto é consequência.</p>
+<main>
+<section aria-label="Calculadora">
+  <div class="intro">
+    <h1>Todo preço tem um ponto em que <span>o seu lucro acaba.</span> Arraste e veja o seu.</h1>
+    <p>Mexa no preço abaixo. A linha é o seu lucro real, já com comissão, taxa fixa, frete, embalagem, campanha e imposto descontados. Onde ela cruza o zero, você começa a pagar para vender.</p>
   </div>
-  <div class="shead" style="margin-top:26px">
-    <h2 id="erros" style="font-size:clamp(20px,2.4vw,26px)">Os cinco erros que fazem o vendedor pagar para vender.</h2>
+  <div class="palco">
+    <div class="leitura" aria-live="polite">
+      <span class="tit"><strong>Lucro por venda conforme o preço</strong><br><span id="cenario">Shopee · CNPJ · 14% + R$ 20</span></span>
+      <strong class="big" id="lucro-n" style="color:#B8322B">−&nbsp;R$&nbsp;20,50</strong>
+      <span class="fr">por venda, no preço de <strong id="v-preco">R$&nbsp;120,00</strong>. <span id="v-frase">Seu lucro acaba em </span><strong id="v-pv">R$&nbsp;146,45.</strong></span>
+    </div>
+    <div class="grafico" id="grafico">
+      <div class="topo"></div>
+      <svg class="ln" aria-hidden="true" viewBox="0 0 100 530" preserveAspectRatio="none">
+        <path id="l-sobe" d="" fill="none" stroke="#0B0E14" stroke-width="5" vector-effect="non-scaling-stroke"/>
+        <path id="l-desce" d="" fill="none" stroke="#0B0E14" stroke-width="5" vector-effect="non-scaling-stroke"/>
+        <path id="l-prumo" d="" fill="none" stroke="#0B0E14" stroke-width="1.5" stroke-dasharray="3 6" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span class="t" style="right:5.555%;top:290px;font-weight:500">lucro zero</span>
+      <span class="t" style="right:5.555%;top:488px;font-weight:500">zona de prejuízo</span>
+      <span id="marcas"></span>
+      <span class="pv-pt" id="pv-pt" aria-hidden="true"></span>
+      <span class="pv-rot" id="pv-rot">lucro acaba em <strong id="pv-txt"></strong></span>
+      <span class="alca" id="alca" aria-hidden="true"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#0B0E14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13H23M8 8L3 13L8 18M18 8L23 13L18 18"/></svg></span>
+      <span class="dica" id="dica">arraste o ponto laranja</span>
+    </div>
+    <div class="base">
+      <div class="regua-box">
+        <input class="regua" id="regua" type="range" aria-label="Preço de venda" min="60" max="260" step="1" value="120">
+        <span class="e" id="r-lo" style="left:5.555%">R$ 60</span><span class="e" id="r-hi" style="right:5.555%">R$ 260</span>
+        <span class="pr" id="r-preco" style="left:32.222%">preço R$&nbsp;120,00</span>
+      </div>
+      <div class="conta-w"><div class="conta">
+        <div class="cab2"><h2>Sua conta</h2><span>edite e o gráfico segue</span></div>
+        <div class="campos">
+          <label>Custo do produto (R$)<input id="f-custo" type="text" inputmode="decimal" autocomplete="off" value="85"></label>
+          <label>Comissão (%)<input id="f-com" type="text" inputmode="decimal" autocomplete="off" value="14"></label>
+          <label>Taxa fixa por item (R$)<input id="f-fixa" type="text" inputmode="decimal" autocomplete="off" value="20"></label>
+          <label>Embalagem + frete (R$)<input id="f-emb" type="text" inputmode="decimal" autocomplete="off" value="8,5"></label>
+          <label>Campanha (%)<input id="f-camp" type="text" inputmode="decimal" autocomplete="off" value="2,5"></label>
+          <label>Imposto (%)<input id="f-imp" type="text" inputmode="decimal" autocomplete="off" value="6"></label>
+          <label>Preço de venda (R$)<input id="f-p" type="text" inputmode="decimal" autocomplete="off" value="120"></label>
+        </div>
+        <div class="rod"><p>As taxas mudam por faixa de preço e por perfil de vendedor. Na conta criada o PrecificaPRO identifica a faixa sozinho e guarda o histórico de cada produto.</p>
+          <a href="app.html#/criar">Salvar esta conta e comparar as 5 plataformas</a></div>
+      </div></div>
+    </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px" class="erros5">
-    <div class="painel"><h3 style="font-size:13.5px">1 · Só o custo do produto</h3><p style="font-size:13.5px;color:var(--body);margin-top:8px">Esquece comissão, taxa fixa, embalagem e frete.</p></div>
-    <div class="painel"><h3 style="font-size:13.5px">2 · Taxa fixa por item</h3><p style="font-size:13.5px;color:var(--body);margin-top:8px">Em pedido pequeno, é ela que come a margem.</p></div>
-    <div class="painel"><h3 style="font-size:13.5px">3 · Frete e embalagem fora</h3><p style="font-size:13.5px;color:var(--body);margin-top:8px">Custo de cada envio saindo do lucro.</p></div>
-    <div class="painel"><h3 style="font-size:13.5px">4 · Campanha sem embutir</h3><p style="font-size:13.5px;color:var(--body);margin-top:8px">Cada ponto de desconto sai da sua margem.</p></div>
-    <div class="painel"><h3 style="font-size:13.5px">5 · Descobrir no extrato</h3><p style="font-size:13.5px;color:var(--body);margin-top:8px">No fim do mês o dinheiro já saiu.</p></div>
-  </div>
-</div></section>
+</section>
 
-<section id="duvidas" style="padding-top:0"><div class="wrap" style="max-width:840px">
-  <div class="shead"><h2>Dúvidas honestas</h2></div>
-  <details open><summary>É grátis de verdade?</summary>
-    <p>Sim. Cálculos ilimitados com conta criada, sem mensalidade e sem cartão de crédito. Aqui no
-    navegador e no celular — instalado, funciona até sem internet.</p></details>
-  <details><summary>De onde vêm as taxas?</summary>
-    <p>Das tabelas oficiais de cada plataforma, revisadas periodicamente. A comissão muda por categoria e por
-    perfil de vendedor (CNPJ, CPF iniciante, CPF experiente) — e na conta cada taxa aparece por linha, para
-    você ajustar ao seu caso.</p></details>
-  <details><summary>Não sei se estou no prejuízo. Isso me responde?</summary>
-    <p>Sim, e em um minuto: pegue os três produtos que você mais vende, jogue o preço atual aqui e compare com
-    o ponto de virada. Se o seu preço estiver à esquerda dele, você está pagando para vender — e agora sabe
-    quanto e desde quando.</p></details>
-  <details><summary>E se eu vender em mais de uma plataforma?</summary>
-    <p>A conta criada guarda cada produto e compara as cinco no mesmo cálculo — mesma embalagem, mesmo frete,
-    só a comissão muda. Serve para escolher onde anunciar, e não só a que preço.</p></details>
-  <details><summary>Ficou dúvida que não está aqui.</summary>
-    <p>Fala no WhatsApp <a href="https://wa.me/5562981366800" style="color:var(--accent-ink);text-decoration:underline">(62) 98136-6800</a> —
-    a Ester, nosso atendimento automático por IA, responde na hora e aciona o time quando você pedir.</p></details>
-</div></section>
+<section class="sec" aria-label="Comparação">
+  <div class="cmp-h"><h2>A mesma venda, três anúncios, três resultados.</h2>
+    <p>Preço de <span id="cmp-preco">R$&nbsp;120</span> · o mesmo produto, a mesma embalagem, o mesmo frete.</p></div>
+  <div class="linha linha-topo"><span></span><div class="rot"><span id="cmp-neg">prejuízo</span><span id="cmp-pos">lucro</span></div><span></span></div>
+  <div id="cmp-linhas"><div class="linha"><span class="nm">Mercado Livre · Clássico</span><div class="trilho"><span class="bar" style="left:86.86440677966104%;width:13.135593220338963%;background:#1E7145;border-radius:0 10px 10px 0"></span><span class="zero" style="left:86.86440677966104%"></span></div><strong style="color:#1E7145">R$ 3,10</strong></div><div class="linha"><span class="nm">Mercado Livre · Premium</span><div class="trilho"><span class="bar" style="left:74.57627118644068%;width:12.288135593220366%;background:#FF5A00;border-radius:10px 0 0 10px"></span><span class="zero" style="left:86.86440677966104%"></span></div><strong style="color:#B8322B">− R$ 2,90</strong></div><div class="linha"><span class="nm">Shopee · CNPJ <span style="white-space:nowrap">(R$&nbsp;100–199)</span></span><div class="trilho"><span class="bar" style="left:0%;width:86.86440677966104%;background:#FF5A00;border-radius:10px 0 0 10px"></span><span class="zero" style="left:86.86440677966104%"></span></div><strong style="color:#B8322B">− R$ 20,50</strong></div></div>
+</section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="fecho">
-    <div><h2>Jogue o preço dos seus 3 produtos mais vendidos.</h2>
-      <p>Se algum estiver à esquerda do ponto de virada, você acabou de descobrir dinheiro que estava
-      saindo calado.</p></div>
-    <a class="btn btn-p" href="app.html#/criar">Criar conta grátis</a>
+<section class="sec" id="como">
+  <h2 style="max-width:1020px;line-height:1.12">Você não precisa saber a fórmula. Precisa saber onde está o seu ponto de virada.</h2>
+  <div class="duas"><p>O PrecificaPRO faz as duas perguntas que decidem a venda:</p>
+    <div><p class="q q1">Qual é o preço mais baixo que ainda dá lucro.</p><p class="q q2">Qual preço entrega a margem que você quer.</p><p class="fim">O resto é consequência.</p></div></div>
+</section>
+
+<section class="sec" id="erros">
+  <h2 style="max-width:900px">Os cinco erros que fazem o vendedor pagar para vender.</h2>
+  <div class="comp">
+    <div class="b-preco" id="b-preco" style="width:85.4%"><span style="white-space:nowrap">Preço <span id="b-preco-v">R$&nbsp;120,00</span></span></div>
+    <div class="b-custos" id="b-custos" aria-hidden="true"><span style="background:#A39E93;width:60.4982206405694%"></span><span style="background:#C43E00;width:11.957295373665481%"></span><span style="background:#FF5A00;width:14.23487544483986%"></span><span style="background:#FF9457;width:6.049822064056939%"></span><span style="background:#FFC9A8;width:2.135231316725979%"></span><span style="background:#5B3A29;width:5.124555160142349%"></span></div>
+    <div class="leg" id="leg"><strong>Custos R$&nbsp;140,50</strong><span><i style="background:#A39E93"></i>Custo do produto R$&nbsp;85,00</span><span><i style="background:#C43E00"></i>Comissão R$&nbsp;16,80</span><span><i style="background:#FF5A00"></i>Taxa fixa R$&nbsp;20,00</span><span><i style="background:#FF9457"></i>Embalagem + frete R$&nbsp;8,50</span><span><i style="background:#FFC9A8"></i>Campanha R$&nbsp;3,00</span><span><i style="background:#5B3A29"></i>Imposto R$&nbsp;7,20</span></div>
   </div>
+  <ol>
+    <li class="erro"><span class="num">1</span><strong>Só o custo do produto</strong><span class="exp">Esquece comissão, taxa fixa, embalagem e frete.</span></li>
+    <li class="erro"><span class="num">2</span><strong>Taxa fixa por item</strong><span class="exp">Em pedido pequeno, é ela que come a margem.</span></li>
+    <li class="erro"><span class="num">3</span><strong>Frete e embalagem fora</strong><span class="exp">Custo de cada envio saindo do lucro.</span></li>
+    <li class="erro"><span class="num">4</span><strong>Campanha sem embutir</strong><span class="exp">Cada ponto de desconto sai da sua margem.</span></li>
+    <li class="erro"><span class="num">5</span><strong>Descobrir no extrato</strong><span class="exp">No fim do mês o dinheiro já saiu.</span></li>
+  </ol>
+</section>
+
+<section class="sec" id="duvidas"><div class="in">
+  <h2>Dúvidas honestas</h2>
+  <div class="lista">
+    <details open><summary>É grátis de verdade?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke="#0B0E14" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Sim. Cálculos ilimitados com conta criada, sem mensalidade e sem cartão de crédito. Aqui no navegador e no celular — instalado, funciona até sem internet.</p></details>
+    <details><summary>De onde vêm as taxas?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke="#0B0E14" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Das tabelas oficiais de cada plataforma, revisadas periodicamente. A comissão muda por categoria e por perfil de vendedor (CNPJ, CPF iniciante, CPF experiente) — e na conta cada taxa aparece por linha, para você ajustar ao seu caso.</p></details>
+    <details><summary>Não sei se estou no prejuízo. Isso me responde?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke="#0B0E14" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Sim, e em um minuto: pegue os três produtos que você mais vende, jogue o preço atual aqui e compare com o ponto de virada. Se o seu preço estiver à esquerda dele, você está pagando para vender — e agora sabe quanto.</p></details>
+    <details><summary>E se eu vender em mais de uma plataforma?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke="#0B0E14" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>A conta criada guarda cada produto e compara as cinco no mesmo cálculo — mesma embalagem, mesmo frete, só a comissão muda. Serve para escolher onde anunciar, e não só a que preço.</p></details>
+    <details><summary>Ficou dúvida que não está aqui.<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke="#0B0E14" stroke-width="2.2" stroke-linecap="round"/></svg></summary><p>Fala no WhatsApp <a href="https://wa.me/5562981366800">(62) 98136-6800</a> — a Ester, nosso atendimento automático por IA, responde na hora e aciona o time quando você pedir.</p></details>
+  </div></div>
+</section>
+
+<section class="sec final"><div class="in">
+  <div class="tx"><h2>Jogue o preço dos seus 3 produtos mais vendidos.</h2>
+    <p>Se algum estiver à esquerda do ponto de virada, você acabou de descobrir dinheiro que estava saindo calado.</p></div>
+  <div class="bts"><a class="b-pret" href="app.html#/criar">Criar conta grátis</a><a class="b-fala" href="https://wa.me/5562981366800">Falar com a Ruah</a></div>
 </div></section>
 </main>
 
-<footer><div class="wrap">
-  <div class="fcols">
-    <div><b>PrecificaPRO</b>
-      <p style="max-width:34ch">Calculadora de precificação para vendedores de marketplace.
-      Um produto da Ruah Tecnologia.</p></div>
-    <div><b>Produto</b><a href="#como">Como funciona</a><a href="#erros">Os 5 erros</a>
-      <a href="#duvidas">Dúvidas</a></div>
-    <div><b>Contato</b><a href="https://wa.me/5562981366800">WhatsApp (62) 98136-6800 — Ester, atendimento por IA</a>
-      <a href="mailto:contato@ruahtecnologia.com.br">contato@ruahtecnologia.com.br</a>
-      <a href="https://ruahtecnologia.com.br">ruahtecnologia.com.br</a></div>
-    <div><b>Legal</b><a href="privacidade.html">Política de privacidade</a>
-      <a href="termos.html">Termos de uso</a><a href="#" id="cookies">Ajustar cookies</a></div>
+<footer>
+  <div class="cols">
+    <div class="m"><span class="nome"><span class="simb" aria-hidden="true"></span>PrecificaPRO</span>
+      <span class="d">Calculadora de precificação para vendedores de marketplace. Um produto da <a href="https://ruahtecnologia.com.br">Ruah Tecnologia</a>.</span></div>
+    <nav class="c" aria-label="Produto"><strong>Produto</strong><a href="#como">Como funciona</a><a href="#erros">Os 5 erros</a><a href="#duvidas">Dúvidas</a></nav>
+    <div class="c"><strong>Contato</strong><a href="https://wa.me/5562981366800">WhatsApp (62) 98136-6800 — Ester, atendimento por IA</a><a href="mailto:contato@ruahtecnologia.com.br">contato@ruahtecnologia.com.br</a><a href="https://ruahtecnologia.com.br">ruahtecnologia.com.br</a></div>
+    <nav class="c" aria-label="Legal"><strong>Legal</strong><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><button type="button" id="cookies">Ajustar cookies</button></nav>
   </div>
-  <div class="legal">
-    <span>Ruah Tecnologia e Ecossistema Logístico Ltda · CNPJ 65.383.875/0001-65 ·
-    Rua 104, n. 415 — Setor Sul, Goiânia-GO, 74.083-300</span>
-    <span>Ferramenta independente de apoio à precificação. As taxas citadas são exemplos de configuração e
-    não substituem a tabela oficial do Mercado Livre, da Shopee, da Amazon, do TikTok Shop ou da Shein.</span>
-  </div>
-</div></footer>
+  <div class="leg2"><span>Ruah Tecnologia e Ecossistema Logístico Ltda · CNPJ 65.383.875/0001-65 · Rua 104, n. 415 — Setor Sul, Goiânia-GO, 74.083-300</span>
+    <span>Ferramenta independente de apoio à precificação. As taxas citadas são exemplos de configuração e não substituem a tabela oficial do Mercado Livre, da Shopee, da Amazon, do TikTok Shop ou da Shein.</span></div>
+</footer>
 
-<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+<div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Aviso de cookies">
   <div class="cookie-banner__inner">
-    <p>Usamos cookies para medir o desempenho do site e dos anúncios. Você pode aceitar, recusar, ou ajustar
-    essa escolha depois pelo link "Ajustar cookies" no rodapé.</p>
+    <p>Usamos cookies para medir o desempenho do site e dos anúncios. Você pode aceitar, recusar, ou ajustar essa escolha depois pelo link "Ajustar cookies" no rodapé.</p>
     <div class="cookie-banner__acoes">
-      <button class="btn btn-g btn-sm" id="cookie-recusar" type="button">Recusar</button>
-      <button class="btn btn-p btn-sm" id="cookie-aceitar" type="button">Aceitar</button>
+      <button id="cookie-recusar" type="button">Recusar</button>
+      <button id="cookie-aceitar" type="button">Aceitar</button>
     </div>
   </div>
 </div>
@@ -265,131 +307,152 @@ footer a:hover{color:#fff}
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var brl = function(v){ return (v<0?'− ':'') + 'R$ ' + Math.abs(v).toFixed(2).replace('.',','); };
-  var num = function(id){ return parseFloat($(id).value)||0; };
-
-  /* perfis reais lidos do motor do PrecificaPRO */
+  var s = { custo:'85', com:'14', fixa:'20', emb:'8,5', camp:'2,5', imp:'6', p:'120', lo:60, hi:260, mexeu:false, aberto:false };
+  var Z = 320, pega = false;
+  var CAMPOS = ['custo','com','fixa','emb','camp','imp','p'];
   var PERFIS = [
-    {nome:'Mercado Livre · Clássico',      com:11, fixa:0},
-    {nome:'Mercado Livre · Premium',       com:16, fixa:0},
-    {nome:'Shopee · CNPJ (R$ 100–199)',    com:14, fixa:20}
+    { nome:'Mercado Livre · Clássico', com:11, fixa:0 },
+    { nome:'Mercado Livre · Premium',  com:16, fixa:0 },
+    { nome:'Shopee · CNPJ <span style="white-space:nowrap">(R$ 100–199)</span>', com:14, fixa:20 }
   ];
+  var CORES = ['#A39E93','#C43E00','#FF5A00','#FF9457','#FFC9A8','#5B3A29'];
 
-  var SVG='http://www.w3.org/2000/svg';
-  function el(t,attrs){ var e=document.createElementNS(SVG,t); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
-
-  var P0=60, P1=260, L=66, R=26, T=24, B=44, W=620, H=320;
-  var g = $('grafico');
-
-  function lucro(p, com, fixa, emb, camp, custo){ return p - p*com/100 - fixa - emb - p*camp/100 - custo; }
-  function pontoVirada(com, fixa, emb, camp, custo){
-    var d = 1 - com/100 - camp/100; return d>0 ? (custo+fixa+emb)/d : 0;
+  function num(t){ var n = parseFloat(String(t).replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; }
+  function reais(v){ return (v < -0.004 ? '− ' : '') + 'R$ ' + Math.abs(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function pct(v){ return String(v).replace('.', ','); }
+  function taxas(st){ return num(st.com) + num(st.camp) + num(st.imp); }
+  function virada(st){
+    var k = 1 - taxas(st) / 100;
+    return k > 0 ? (num(st.custo) + num(st.fixa) + num(st.emb)) / k : null;
   }
+  /* a faixa do gráfico só muda quando um campo é editado, nunca no meio do arraste */
+  function faixa(st){
+    var p = num(st.p), v = virada(st); if (v == null) v = p;
+    if (v >= 80 && v <= 240 && p >= 60 && p <= 260) return { lo:60, hi:260 };
+    return { lo: Math.floor(Math.min(v, p) * 0.5 / 10) * 10, hi: Math.max(20, Math.ceil(Math.max(v, p) * 1.5 / 10) * 10) };
+  }
+  function edita(id, valor){
+    s[id] = valor; var f = faixa(s); s.lo = f.lo; s.hi = f.hi; render();
+  }
+  function aponta(e){
+    var r = $('grafico').getBoundingClientRect();
+    var t = ((e.clientX - r.left) / r.width * 100 - 5.555) / 88.89;
+    s.p = String(Math.round(s.lo + Math.max(0, Math.min(1, t)) * (s.hi - s.lo))); s.mexeu = true; render();
+  }
+  function pos(el, css){ for (var k in css) el.style[k] = css[k]; }
 
-  function desenha(){
-    var com=num('com'), fixa=num('fixa'), emb=num('emb'), camp=num('camp'), custo=num('custo');
-    var p = parseFloat($('preco').value);
+  function render(){
+    var lo = s.lo, hi = s.hi, p = num(s.p);
+    var custo = num(s.custo), fixa = num(s.fixa), emb = num(s.emb), com = num(s.com), camp = num(s.camp), imp = num(s.imp);
+    var taxa = (com + camp + imp) / 100;
+    var lucro = function(v){ return v * (1 - taxa) - custo - fixa - emb; };
+    var X = function(v){ return 5.555 + (v - lo) / (hi - lo) * 88.89; };
+    var inv = function(x){ return lo + (x - 5.555) / 88.89 * (hi - lo); };
+    var L0 = lucro(inv(0)), L1 = lucro(inv(100));
+    var esc = Math.min(290 / Math.max(1, L0, L1), 180 / Math.max(1, -L0, -L1));
+    var Y = function(v){ return Z - v * esc; };
+    var pv = virada(s), dentro = pv != null && pv > inv(0) && pv < inv(100), xv = dentro ? X(pv) : 0;
+    var seg = function(a, b){ return 'M' + a.toFixed(2) + ' ' + Y(lucro(inv(a))).toFixed(1) + 'L' + b.toFixed(2) + ' ' + Y(lucro(inv(b))).toFixed(1); };
+    var x = X(p), y = Y(lucro(p)), Lp = lucro(p);
 
-    var ys=[], x;
-    for(x=P0;x<=P1;x+=5){ ys.push(lucro(x,com,fixa,emb,camp,custo)); }
-    var lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys);
-    var top=Math.max(hi, 10), bot=Math.min(lo,-10);
-    var pad=(top-bot)*0.12; top+=pad; bot-=pad;
+    /* leitura */
+    $('cenario').textContent = com === 14 && fixa === 20 ? 'Shopee · CNPJ · 14% + R$ 20' : 'Sua conta · ' + pct(com) + '% + R$ ' + pct(fixa);
+    var big = $('lucro-n'); big.textContent = reais(Lp); big.style.color = Lp < 0 ? '#B8322B' : '#1E7145';
+    $('v-preco').textContent = reais(p);
+    $('v-frase').textContent = pv == null ? 'Com essas taxas, nenhum preço dá lucro.' : 'Seu lucro acaba em ';
+    $('v-pv').textContent = pv == null ? '' : reais(pv) + '.';
 
-    var px=function(v){ return L + (v-P0)/(P1-P0)*(W-L-R); };
-    var py=function(v){ return T + (top-v)/(top-bot)*(H-T-B); };
+    /* linhas */
+    $('l-desce').setAttribute('d', dentro ? seg(0, xv) : L1 < 0 ? seg(0, 100) : '');
+    $('l-sobe').setAttribute('d', dentro ? seg(xv, 100) : L1 >= 0 ? seg(0, 100) : '');
+    $('l-prumo').setAttribute('d', 'M' + x.toFixed(2) + ' ' + Math.max(y, Z).toFixed(1) + 'V530');
 
-    while(g.firstChild) g.removeChild(g.firstChild);
-
-    /* zona de prejuízo */
-    g.appendChild(el('rect',{x:L,y:py(0),width:W-L-R,height:H-B-py(0),fill:'#C0281B',opacity:.06}));
-    /* grade do eixo X + linha do zero */
-    for(var v=60; v<=260; v+=40){
-      g.appendChild(el('line',{x1:px(v),y1:py(0)-4,x2:px(v),y2:py(0)+4,stroke:'#12100E',opacity:.25}));
-      var t=el('text',{x:px(v),y:H-B+18,'text-anchor':'middle','class':'eixo'}); t.textContent='R$'+v; g.appendChild(t);
+    /* marcas do eixo do lucro */
+    var passo = [10,20,50,100,200,500,1000,2000,5000].filter(function(k){ return k * esc >= 58; })[0] || 10000;
+    var html = '', ks = [2,1,-1,-2];
+    for (var i = 0; i < ks.length; i++) {
+      var v = ks[i] * passo, alto = Y(v);
+      if (alto < 24 || alto > 470 || Math.abs(alto - Y(lucro(hi))) < 44) continue;
+      html += '<span class="t" style="right:5.555%;top:' + (alto - 10) + 'px">' + (v > 0 ? '+' : '−') + 'R$' + Math.abs(v) + '</span>';
     }
-    g.appendChild(el('line',{x1:L,y1:py(0),x2:W-R,y2:py(0),stroke:'#12100E','stroke-width':1.2,opacity:.5}));
-    var z=el('text',{x:L+2,y:py(0)-7,'class':'eixo'}); z.textContent='lucro zero'; g.appendChild(z);
-
-    /* grade + valores do eixo do lucro */
-    var passo = (top-bot) > 130 ? 50 : ((top-bot) > 70 ? 25 : 10);
-    for(var v=Math.ceil(bot/passo)*passo; v<=top; v+=passo){
-      var yy=py(v);
-      if(v!==0) g.appendChild(el('line',{x1:L,y1:yy,x2:W-R,y2:yy,stroke:'#12100E',opacity:.07}));
-      var tv=el('text',{x:L-9,y:yy+4,'text-anchor':'end','class':'eixo'});
-      tv.textContent=(v>0?'+':(v<0?'−':''))+'R$'+Math.abs(v); g.appendChild(tv);
-    }
-    /* rótulo da zona de prejuízo */
-    var zn=el('text',{x:L+10,y:H-B-8,'class':'eixo'}); zn.textContent='zona de prejuízo';
-    zn.setAttribute('fill','#C0281B'); zn.setAttribute('opacity','.75'); g.appendChild(zn);
-    var dica=el('text',{x:W-R,y:15,'text-anchor':'end','class':'dica'});
-    dica.textContent='↔ arraste o ponto laranja'; g.appendChild(dica);
-
-    /* a linha do lucro */
-    var d='M '+px(P0)+' '+py(lucro(P0,com,fixa,emb,camp,custo));
-    for(x=P0;x<=P1;x+=5){ d+=' L '+px(x)+' '+py(lucro(x,com,fixa,emb,camp,custo)); }
-    g.appendChild(el('path',{d:d,fill:'none',stroke:'#12100E','stroke-width':2.4,'stroke-linejoin':'round'}));
+    $('marcas').innerHTML = html;
 
     /* ponto de virada */
-    var pv=pontoVirada(com,fixa,emb,camp,custo);
-    if(pv>P0 && pv<P1){
-      g.appendChild(el('line',{x1:px(pv),y1:py(0),x2:px(pv),y2:py(lucro(pv,com,fixa,emb,camp,custo))-0,
-        stroke:'#0F6B3C','stroke-width':1.6,'stroke-dasharray':'4 4'}));
-      g.appendChild(el('circle',{cx:px(pv),cy:py(0),r:5,fill:'#0F6B3C'}));
-      var rt=el('text',{x:px(pv),y:py(0)-14,'text-anchor':'middle','class':'rot'});
-      rt.textContent='lucro acaba em '+brl(pv); rt.setAttribute('fill','#0F6B3C'); g.appendChild(rt);
-    }
+    var viraEsq = xv > 58, pt = $('pv-pt'), rot = $('pv-rot');
+    pt.style.display = rot.style.display = dentro ? '' : 'none';
+    pt.style.left = rot.style.left = xv + '%';
+    rot.style.transform = viraEsq ? 'translateX(-100%)' : 'none';
+    rot.style.paddingLeft = viraEsq ? '0' : '14px';
+    $('pv-txt').textContent = pv == null ? '' : reais(pv);
 
-    /* o preço atual, arrastável */
-    var Lc=lucro(p,com,fixa,emb,camp,custo);
-    g.appendChild(el('circle',{id:'handle',cx:px(p),cy:py(Lc),r:11,fill:'#EE4D2D',stroke:'#fff','stroke-width':3,
-      style:'cursor:grab'}));
-    var lp=el('text',{id:'rotulo',x:px(p),y:py(Lc)-20,'text-anchor':'middle','class':'rot'+(Lc<0?' neg':'')});
-    lp.textContent=brl(Lc); g.appendChild(lp);
-    var vp=el('text',{x:px(p),y:H-B+34,'text-anchor':'middle','class':'eixo'});
-    vp.textContent='preço '+brl(p); g.appendChild(vp);
+    /* alça + dica */
+    var al = $('alca'); al.style.left = x + '%'; al.style.top = y + 'px';
+    var di = $('dica'); di.style.display = s.mexeu ? 'none' : ''; di.style.left = x + '%'; di.style.top = (y + 34) + 'px';
 
-    /* veredito */
-    var vd=$('veredito'); vd.className='veredito '+(Lc<0?'neg':'ok');
-    $('v-num').textContent=brl(Lc);
-    $('v-txt').innerHTML = 'por venda, no preço de <b>'+brl(p)+'</b>. '+
-      (Lc<0 ? 'Seu lucro acaba em <b>'+brl(pv)+'</b>.' : 'Você está <b>'+brl(Lc)+'</b> acima do ponto de virada ('+brl(pv)+').');
+    /* régua */
+    var rg = $('regua'); rg.min = lo; rg.max = hi; rg.value = p; rg.setAttribute('aria-valuetext', reais(p));
+    $('r-lo').textContent = 'R$ ' + lo; $('r-hi').textContent = 'R$ ' + hi;
+    $('r-lo').style.opacity = x < 38 ? 0 : 1; $('r-hi').style.opacity = x > 62 ? 0 : 1;
+    var pr = $('r-preco'); pr.textContent = 'preço ' + reais(p); pr.style.left = Math.max(20, Math.min(80, x)) + '%';
 
-    /* as três plataformas no preço atual */
-    var maxAbs=1, vals=PERFIS.map(function(f){
-      var v=lucro(p, f.com, f.fixa, emb, camp, custo); maxAbs=Math.max(maxAbs,Math.abs(v)); return v;
+    /* campos: não sobrescreve o que a pessoa está digitando */
+    CAMPOS.forEach(function(id){ var el = $('f-' + id); if (document.activeElement !== el) el.value = s[id]; });
+
+    /* comparação: três anúncios no preço atual */
+    var vals = PERFIS.map(function(f){ return p * (1 - (f.com + camp + imp) / 100) - f.fixa - custo - emb; });
+    var maxN = 0, maxP = 0;
+    vals.forEach(function(v){ if (v < 0) maxN = Math.max(maxN, -v); else maxP = Math.max(maxP, v); });
+    var zero = 50, sc = 1;
+    if (maxN > 0 && maxP > 0) { zero = Math.max(12, Math.min(88, maxN / (maxN + maxP) * 100)); sc = Math.min(zero / maxN, (100 - zero) / maxP); }
+    else if (maxN > 0) { zero = 88; sc = zero / maxN; }
+    else if (maxP > 0) { zero = 12; sc = (100 - zero) / maxP; }
+    $('cmp-preco').textContent = 'R$ ' + (p % 1 ? p.toFixed(2).replace('.', ',') : p);
+    $('cmp-neg').style.right = 'calc(' + (100 - zero) + '% + 14px)';
+    $('cmp-pos').style.left = 'calc(' + zero + '% + 14px)';
+    var linhas = '';
+    PERFIS.forEach(function(f, j){
+      var v = vals[j], w = Math.abs(v) * sc, neg = v < -0.004;
+      var bar = neg
+        ? 'left:' + (zero - w) + '%;width:' + w + '%;background:#FF5A00;border-radius:10px 0 0 10px'
+        : 'left:' + zero + '%;width:' + w + '%;background:#1E7145;border-radius:0 10px 10px 0';
+      linhas += '<div class="linha"><span class="nm">' + f.nome + '</span>' +
+        '<div class="trilho"><span class="bar" style="' + bar + '"></span><span class="zero" style="left:' + zero + '%"></span></div>' +
+        '<strong style="color:' + (neg ? '#B8322B' : '#1E7145') + '">' + reais(v).replace('R$ ', 'R$ ').replace('− ', '− ') + '</strong></div>';
     });
-    $('p-atual').textContent = p.toFixed(0);
-    var cont=$('barras'); cont.innerHTML='';
-    PERFIS.forEach(function(f,i){
-      var v=vals[i];
-      var row=document.createElement('div'); row.className='barra';
-      row.innerHTML='<span class="nome">'+f.nome+'</span>'+
-        '<span class="trilho"><i class="'+(v<0?'neg':'')+'" style="width:'+(Math.abs(v)/maxAbs*100)+'%"></i></span>'+
-        '<span class="val '+(v<0?'neg':'ok')+'">'+brl(v)+'</span>';
-      cont.appendChild(row);
+    $('cmp-linhas').innerHTML = linhas;
+
+    /* os 5 erros: preço × custos */
+    var itens = [['Custo do produto', custo], ['Comissão', p * com / 100], ['Taxa fixa', fixa], ['Embalagem + frete', emb], ['Campanha', p * camp / 100], ['Imposto', p * imp / 100]];
+    var total = itens.reduce(function(a, b){ return a + b[1]; }, 0), maior = Math.max(total, p, 1);
+    var bp = $('b-preco'); bp.style.width = (p / maior * 100) + '%'; $('b-preco-v').textContent = reais(p);
+    var fat = '', leg = '<strong>Custos ' + reais(total) + '</strong>';
+    itens.forEach(function(it, j){
+      fat += '<span style="background:' + CORES[j] + ';width:' + (it[1] / Math.max(total, 1) * 100) + '%"></span>';
+      leg += '<span><i style="background:' + CORES[j] + '"></i>' + it[0] + ' ' + reais(it[1]) + '</span>';
     });
+    $('b-custos').innerHTML = fat; $('leg').innerHTML = leg;
   }
 
-  /* arrastar no gráfico */
-  var arrastando=false;
-  function precoDoEvento(ev){
-    var r=g.getBoundingClientRect();
-    var cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
-    var frac=(cx-r.width*(L/W))/(r.width*(W-L-R)/W);
-    return Math.round(Math.min(P1,Math.max(P0, P0+frac*(P1-P0)))/1);
-  }
-  g.addEventListener('pointerdown', function(e){ arrastando=true; g.setPointerCapture(e.pointerId);
-    $('preco').value=precoDoEvento(e); $('precoNum').value=$('preco').value; desenha(); });
-  g.addEventListener('pointermove', function(e){ if(!arrastando) return;
-    $('preco').value=precoDoEvento(e); $('precoNum').value=$('preco').value; desenha(); });
-  g.addEventListener('pointerup', function(){ arrastando=false; });
+  /* arraste no gráfico */
+  var g = $('grafico');
+  g.addEventListener('pointerdown', function(e){ pega = true; try { g.setPointerCapture(e.pointerId); } catch (x) {} aponta(e); });
+  g.addEventListener('pointermove', function(e){ if (pega) aponta(e); });
+  g.addEventListener('pointerup', function(){ pega = false; });
+  g.addEventListener('pointercancel', function(){ pega = false; });
+  $('regua').addEventListener('input', function(e){ s.p = String(e.target.value); s.mexeu = true; render(); });
+  CAMPOS.forEach(function(id){ $('f-' + id).addEventListener('input', function(e){ edita(id, e.target.value); }); });
 
-  $('preco').addEventListener('input', function(){ $('precoNum').value=this.value; desenha(); });
-  $('precoNum').addEventListener('input', function(){
-    var v=parseFloat(this.value)||0; $('preco').value=Math.min(P1,Math.max(P0,v)); desenha(); });
-  ['custo','com','fixa','emb','camp'].forEach(function(id){ $(id).addEventListener('input', desenha); });
-  desenha();
+  /* menu do celular */
+  function menu(abre){
+    s.aberto = abre;
+    $('menu-m').classList.toggle('on', abre);
+    var b = $('hamb'); b.setAttribute('aria-expanded', abre ? 'true' : 'false'); b.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu');
+    $('hamb-i').setAttribute('d', abre ? 'M6 6L22 22M22 6L6 22' : 'M3 7H25M3 14H25M3 21H25');
+  }
+  $('hamb').addEventListener('click', function(){ menu(!s.aberto); });
+  Array.prototype.forEach.call(document.querySelectorAll('#menu-m a'), function(a){ a.addEventListener('click', function(){ menu(false); }); });
+
+  render();
 })();
 </script>
 
